@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>صفحة المتجر | تواصل معنا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متحركة مع الصور */
+        .bg-slider {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .bg-layer-1 {
+            background-image: url('hh.jpg');
+            opacity: 1;
+        }
+
+        .bg-layer-2 {
+            background-image: url('mm.jpg');
+            opacity: 0;
+        }
+
+        /* طبقة شفافة لتحسين قراءة المحتوى */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        /* خلفية متحركة خفيفة */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+            margin: 20px auto;
+        }
+
+        /* بطاقة المحتوى الرئيسية */
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease-out;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* رأس البطاقة */
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-wrapper {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-image: url('logo.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* حلقة متحركة حول الشعار */
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 3px dashed #667eea;
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .store-name {
+            color: #667eea;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .store-description {
+            color: #555;
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.8;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1.5s ease-in-out;
+    opacity: 0;
+}
+
+#bg1 {
+    background-image: url('nn.jpg');
+    opacity: 1; /* أول خلفية تظهر */
+}
+
+#bg2 {
+    background-image: url('ma.jpg');
+}
+
+#bg3 {
+    background-image: url('am.jpg');
+}
+
+#bg4 {
+    background-image: url('yy.jpg');
+}
+
+#bg5 {
+    background-image: url('vva.jpg');
+}
+
+#bg6 {
+    background-image: url('ha.jpg');
+}
+
+#bg7 {
+    background-image: url('kk.jpg');
+}
+
+#bg8 {
+    background-image: url('ll.jpg');
+}
+
+#bg9 {
+    background-image: url('mm.jpg');
+}
+
+#bg10 {
+    background-image: url('nn.jpg');
+}
+
+#bg11 {
+    background-image: url('oo.jpg');
+}
+
+#bg12 {
+    background-image: url('ri.jpg');
+}
+
+#bg13 {
+    background-image: url('sa.jpg');
+}
+
+#bg14 {
+    background-image: url('ss.jpg');
+}
+
+        .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 20px auto;
+            border-radius: 4px;
+        }
+
+        /* شبكة الروابط */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background: white;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        /* ألوان مختلفة لكل رابط */
+        .link-item:nth-child(1) {
+            background: linear-gradient(135deg, #fff, #fafafa);
+        }
+        .link-item:nth-child(2) {
+            background: linear-gradient(135deg, #fff, #f0f7ff);
+        }
+        .link-item:nth-child(3) {
+            background: linear-gradient(135deg, #fff, #f0fff4);
+        }
+        .link-item:nth-child(4) {
+            background: linear-gradient(135deg, #fff, #fff0f7);
+        }
+
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            transition: width 0.4s ease;
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .link-item:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .link-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 18px;
+            font-size: 28px;
+            color: white;
+            transition: all 0.4s;
+            box-shadow: 0 5px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .link-item:hover .link-icon {
+            transform: scale(1.1) rotate(8deg);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.5);
+        }
+
+        .link-text {
+            flex: 1;
+        }
+
+        .link-title {
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .link-subtitle {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .link-arrow {
+            color: #667eea;
+            font-size: 20px;
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.4s;
+            margin-right: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .link-item:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(0);
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        /* زر العودة */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .back-button i {
+            font-size: 22px;
+            transition: transform 0.4s;
+        }
+
+        .back-button:hover i {
+            transform: translateX(-8px);
+        }
+
+        /* تذييل */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* مؤشر تحميل الصور */
+        .loading-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 1000;
+            display: none;
+        }
+
+        /* تجاوب مع الجوال */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .store-name {
+                font-size: 20px;
+            }
+            
+            .link-item {
+                padding: 15px;
+            }
+            
+            .link-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+                margin-left: 12px;
+            }
+            
+            .link-title {
+                font-size: 16px;
+            }
+            
+            .link-subtitle {
+                font-size: 11px;
+            }
+            
+            .logo-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .link-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                margin-left: 10px;
+            }
+            
+            .link-title {
+                font-size: 14px;
+            }
+            
+            .back-button {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- مؤشر تحميل -->
+    <div class="loading-indicator" id="loadingIndicator">
+        جاري تحميل الصور...
+    </div>
+
+    <!-- خلفية متحركة -->
+    <div class="bg-slider">
+        <div class="bg-layer bg-layer-1" id="bg1"></div>
+        <div class="bg-layer bg-layer-2" id="bg2"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="logo-wrapper">
+                    <div class="logo" id="storeLogo"></div>
+                </div>
+                <h1>مرحباً بكم في</h1>
+                <div class="store-name" id="storeName">اسم المتجر</div>
+                <div class="divider"></div>
+                <div class="store-description" id="storeDescription">
+                    وصف المتجر هنا
+                </div>
+            </div>
+
+            <div class="links-grid" id="linksContainer">
+                <!-- الروابط ستظهر هنا تلقائياً -->
+            </div>
+
+            <!-- زر العودة للرئيسية -->
+            <a href="index.html" class="back-button" id="backButton">
+                <i class="fas fa-arrow-right"></i>
+                العودة للصفحة الرئيسية
+            </a>
+        </div>
+        
+        <div class="footer" id="footer">
+            © 2024 جميع الحقوق محفوظة
+        </div>
+    </div>
+    <div class="background-container">
+    <div class="bg-image" id="bg1"></div>
+    <div class="bg-image" id="bg2"></div>
+    <div class="bg-image" id="bg3"></div>
+    <div class="bg-image" id="bg4"></div>
+    <div class="bg-image" id="bg5"></div>
+    <div class="bg-image" id="bg6"></div>
+    <div class="bg-image" id="bg7"></div>
+    <div class="bg-image" id="bg8"></div>
+    <div class="bg-image" id="bg9"></div>
+    <div class="bg-image" id="bg10"></div>
+    <div class="bg-image" id="bg11"></div>
+    <div class="bg-image" id="bg12"></div>
+    <div class="bg-image" id="bg13"></div>
+    <div class="bg-image" id="bg14"></div>
+</div>
+
+    <script>
+        // ==================== إعدادات المتجر ====================
+        // غير هذه البيانات لكل متجر
+        
+        const storeConfig = {
+            // معلومات المتجر
+            name: "sugoi ꜱᴛᴏʀᴇ",
+            description: `Bringing you the most SUGOI anime merch✨️
+online store`,
+            logoImage: "13.jpg", // صورة الشعار
+            
+            // روابط التواصل (أضف أو احذف كما تريد)
+            links: [
+                {
+                    title: "sugoi.store",
+                    subtitle: "تابعنا على  منصاتنا",
+                    url: "https://www.instagram.com/sugoi__store?igsh=MW1pejV5NjhoOHQweg==",
+                    icon: "fa-instagram",
+                    color: "#e4405f"
+                },
+                {
+                    title: "sugoi.store",
+                    subtitle: "تابعنا على  منصاتنا",
+                    url: "https://www.facebook.com/share/18Rgchz1UH/",
+                    icon: "fa-facebook",
+                    color: "#3b5998"
+                },
+                {
+                    title: "sugoi.store",
+                    subtitle: "تابعنا على  منصاتنا",
+                    url: "https://www.tiktok.com/@sugoistoreegy?_r=1&_t=ZS-94HW24A55Yv",
+                    icon: "fa-tiktok",
+                    color: "#69C9D0"
+                },
+                {
+                    title: "sugoi.store",
+                    subtitle: "تابعنا على  منصاتنا",
+                    url: "https://sugoistoreeg.com/?fbclid=IwdGRjcAQO8VBjbGNrBA7xS2V4dG4DYWVtAjExAHNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABHvbOxdA0eInCIpdGbzq0EHsSsofSivczXm_jIfWoqiPdmmE29apU9l_uSgom_aem_z_YkCxvNmJ1FyrXfuWdAbw",
+                    icon: "fa-globe",
+                    color: "#667eea"
+                }
+              
+            ],
+            
+            // إعدادات العودة
+            backButtonText: "العودة للصفحة الرئيسية",
+            backButtonUrl: "home33.html", // رابط العودة
+            
+            // إعدادات التذييل
+            footerText: "© 2026 جميع الحقوق محفوظة",
+            
+            // إعدادات الخلفية
+            backgrounds: {
+                image1: "hh.jpg",
+                image2: "mm.jpg",
+                image3: "am.jpg",
+                image4: "yy.jpg",
+                image5: "vva.jpg",
+                image6: "ha.jpg",
+                image7: "kk.jpg",
+                image8: "ll.jpg",
+                image9: "mm.jpg",
+                image10: "nn.jpg",
+                image11: "oo.jpg",
+                image12: "ri.jpg",
+                image13: "sa.jpg",
+                image14: "ss.jpg"
+            }
+        };
+
+        // ==================== تطبيق الإعدادات ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث معلومات المتجر
+            document.getElementById('storeName').textContent = storeConfig.name;
+            document.getElementById('storeDescription').textContent = storeConfig.description;
+            
+            // تحديث شعار المتجر
+            const logo = document.getElementById('storeLogo');
+            logo.style.backgroundImage = `url('${storeConfig.logoImage}')`;
+            
+            // إنشاء روابط التواصل
+            const linksContainer = document.getElementById('linksContainer');
+            
+            storeConfig.links.forEach(link => {
+                const linkItem = document.createElement('a');
+                linkItem.href = link.url;
+                linkItem.target = "_blank";
+                linkItem.rel = "noopener noreferrer";
+                linkItem.className = "link-item";
+                
+                linkItem.innerHTML = `
+                    <div class="link-icon" style="background: linear-gradient(135deg, ${link.color}, #764ba2);">
+                        <i class="fab ${link.icon}"></i>
+                    </div>
+                    <div class="link-text">
+                        <div class="link-title">${link.title}</div>
+                        <div class="link-subtitle">${link.subtitle}</div>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                `;
+                
+                linksContainer.appendChild(linkItem);
+            });
+            
+            // تحديث زر العودة
+            const backButton = document.getElementById('backButton');
+            backButton.href = storeConfig.backButtonUrl;
+            backButton.innerHTML = `
+                <i class="fas fa-arrow-right"></i>
+                ${storeConfig.backButtonText}
+            `;
+            
+            // تحديث التذييل
+            document.getElementById('footer').textContent = storeConfig.footerText;
+            
+            // ==================== تحريك الخلفية ====================
+            
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const bg1 = document.getElementById('bg1');
+            const bg2 = document.getElementById('bg2');
+            
+            // تغيير مسارات الصور من الإعدادات
+            const backgrounds = [
+        document.getElementById('bg1'),
+        document.getElementById('bg2'),
+        document.getElementById('bg3'),
+        document.getElementById('bg4'),
+        document.getElementById('bg5'),
+        document.getElementById('bg6'),
+        document.getElementById('bg7'),
+        document.getElementById('bg8'),
+        document.getElementById('bg9'),
+        document.getElementById('bg10'),
+        document.getElementById('bg11'),
+        document.getElementById('bg12'),
+        document.getElementById('bg13'),
+        document.getElementById('bg14')
+    ];
+    
+    // التأكد من وجود العناصر
+    if (!backgrounds[0]) return;
+    
+    let currentIndex = 0; // الخلفية الظاهرة حالياً
+    
+    // إخفاء كل الخلفيات ماعدا الأولى
+    backgrounds.forEach((bg, index) => {
+        if (bg) {
+            if (index === 0) {
+                bg.style.opacity = '1';
+            } else {
+                bg.style.opacity = '0';
+            }
+        }
+    });
+    
+    // تبديل الخلفية كل 4 ثواني
+    setInterval(function() {
+        // إخفاء الخلفية الحالية
+        if (backgrounds[currentIndex]) {
+            backgrounds[currentIndex].style.opacity = '0';
+        }
+        
+        // التالي في الترتيب (أو الرجوع للأول إذا وصلنا للنهاية)
+        currentIndex = (currentIndex + 1) % backgrounds.length;
+        
+        // إظهار الخلفية الجديدة
+        if (backgrounds[currentIndex]) {
+            backgrounds[currentIndex].style.opacity = '1';
+        }
+    }, 4000); // 4 ثواني
+    
+    // تحميل جميع الصور مسبقاً
+    const imageUrls = [
+        'nn.jpg', 'ma.jpg', 'am.jpg', 'yy.jpg', 'vva.jpg', 
+        'ha.jpg', 'kk.jpg', 'll.jpg', 'mm.jpg', 'nn.jpg', 
+        'oo.jpg', 'ri.jpg', 'sa.jpg', 'ss.jpg'
+    ];
+    
+    imageUrls.forEach(url => {
+        new Image().src = url;
+    });
+});
+            let isFirstActive = true;
+            
+            // التحقق من وجود الصور
+            loadingIndicator.style.display = 'block';
+            
+            function checkImage(imagePath, element, isFirst) {
+                const img = new Image();
+                img.src = imagePath;
+                
+                img.onload = function() {
+                    console.log(`✅ تم تحميل الصورة: ${imagePath}`);
+                    loadingIndicator.style.display = 'none';
+                };
+                
+                img.onerror = function() {
+                    console.log(`❌ الصورة غير موجودة: ${imagePath}`);
+                    element.style.background = isFirst 
+                        ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' 
+                        : 'linear-gradient(135deg, #764ba2 0%, #667eea 100%)';
+                    loadingIndicator.style.display = 'none';
+                };
+            }
+            
+            checkImage(storeConfig.backgrounds.image1, bg1, true);
+            checkImage(storeConfig.backgrounds.image2, bg2, false);
+            
+            // تبديل الخلفية كل 5 ثواني
+            function switchBackground() {
+                if (isFirstActive) {
+                    bg1.style.opacity = '0';
+                    bg2.style.opacity = '1';
+                } else {
+                    bg1.style.opacity = '1';
+                    bg2.style.opacity = '0';
+                }
+                isFirstActive = !isFirstActive;
+            }
+            
+            setInterval(switchBackground, 5000);
+       
+
+        // ==================== كود إضافي للتحسين ====================
+        
+        // منع الروابط من فتح نافذة جديدة إذا كانت فارغة
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (link && link.getAttribute('href') === '#') {
+                e.preventDefault();
+                alert('الرابط غير متاح حالياً');
+            }
+        });
+       
+ 
+    // تبديل الخلفية كل 4 ثواني
+    setInterval(function() {
+        // إخفاء الخلفية الحالية
+        if (backgrounds[currentIndex]) {
+            backgrounds[currentIndex].style.opacity = '0';
+        }
+        
+        // التالي في الترتيب (أو الرجوع للأول إذا وصلنا للنهاية)
+        currentIndex = (currentIndex + 1) % backgrounds.length;
+        
+        // إظهار الخلفية الجديدة
+        if (backgrounds[currentIndex]) {
+            backgrounds[currentIndex].style.opacity = '1';
+        }
+    }, 4000); // 4 ثواني
+    
+    // تحميل جميع الصور مسبقاً
+    const imageUrls = [
+        'nn.jpg', 'ma.jpg', 'am.jpg', 'yy.jpg', 'vva.jpg', 
+        'ha.jpg', 'kk.jpg', 'll.jpg', 'mm.jpg', 'nn.jpg', 
+        'oo.jpg', 'ri.jpg', 'sa.jpg', 'ss.jpg'
+    ];
+    
+    imageUrls.forEach(url => {
+        new Image().src = url;
+    });
+        // تحسين الأداء على الأجهزة المحمولة
+        if ('ontouchstart' in window) {
+            document.body.style.cursor = 'pointer';
+        }
+    </script>
+</body>
+</html>

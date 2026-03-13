@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مانجا هب مصر | MANGA HUB EGY</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+    --manga-black: #000;
+    --manga-white: #fff;
+    --manga-gray: #333;
+    --manga-light-gray: #ccc;
+    --accent-red: #ff0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #000;
+    color: #000;
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* الخلفيات المتحركة - تم الإصلاح بالكامل */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+#bg1 { background-image: url('nn.jpg'); }
+#bg2 { background-image: url('ma.jpg'); }
+#bg3 { background-image: url('am.jpg'); }
+#bg4 { background-image: url('yy.jpg'); }
+#bg5 { background-image: url('vva.jpg'); }
+#bg6 { background-image: url('ha.jpg'); }
+#bg7 { background-image: url('kk.jpg'); }
+#bg8 { background-image: url('ll.jpg'); }
+#bg9 { background-image: url('mm.jpg'); }
+#bg10 { background-image: url('nn.jpg'); }
+#bg11 { background-image: url('oo.jpg'); }
+#bg12 { background-image: url('ri.jpg'); }
+#bg13 { background-image: url('sa.jpg'); }
+#bg14 { background-image: url('ss.jpg'); }
+#bg15 { background-image: url('cx.jpg'); }
+#bg16 { background-image: url('fa.jpg'); }
+#bg17 { background-image: url('xy.jpg'); }
+
+/* اللوجو */
+.logo-header {
+    text-align: center;
+    padding: 20px;
+    background: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.site-logo {
+    width: 180px;
+    height: auto;
+}
+
+/* الهيدر */
+header {
+    background: #000;
+    padding: 1.5rem;
+    color: #fff;
+    text-align: center;
+    border-bottom: 8px solid #fff;
+    transform: skewY(-2deg);
+    box-shadow: 0 10px 0 #333;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 2.5rem;
+    transform: skewY(2deg);
+    text-shadow: 4px 4px 0 #333;
+    letter-spacing: 2px;
+}
+
+/* قسم البداية */
+.hero {
+    min-height: 30vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    background: #000;
+    color: #fff;
+    padding: 10px 30px;
+    transform: rotate(-2deg);
+    box-shadow: 10px 10px 0 #333;
+    margin-bottom: 20px;
+    font-weight: 900;
+    border: 3px solid #fff;
+}
+
+.hero-badge {
+    background: #000;
+    color: #fff;
+    padding: 8px 25px;
+    transform: rotate(1deg);
+    font-weight: 900;
+    font-size: 1.2rem;
+    box-shadow: 5px 5px 0 #333;
+    border: 3px solid #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* شبكة المتاجر */
+.stores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.store-card {
+    background: #fff;
+    border: 4px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    overflow: hidden;
+    transition: 0.3s;
+    text-decoration: none;
+    color: #000;
+    display: block;
+}
+
+.store-card:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 12px 12px 0 #000;
+}
+
+.card-image {
+    height: 220px;
+    overflow: hidden;
+    border-bottom: 4px solid #000;
+    position: relative;
+}
+
+.card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #000;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    border: 3px solid #fff;
+    z-index: 2;
+}
+
+.store-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-fallback {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.store-icon {
+    width: 50px;
+    height: 50px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.5rem;
+    border: 3px solid #fff;
+    flex-shrink: 0;
+}
+
+.store-info {
+    flex: 1;
+}
+
+.store-name {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.store-desc {
+    color: #333;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.arrow-icon {
+    color: #000;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* الفوتر */
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 40px;
+    border-top: 8px solid #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.social-links a:hover {
+    transform: scale(1.2);
+}
+
+.social-links i {
+    font-size: 2rem;
+}
+
+/* تحسين للجوال */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .logo {
+        font-size: 2rem;
+    }
+    
+    .stores-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- حاوية الخلفيات المتحركة -->
+<div class="background-container">
+    <div class="bg-image" id="bg1"></div>
+    <div class="bg-image" id="bg2"></div>
+    <div class="bg-image" id="bg3"></div>
+    <div class="bg-image" id="bg4"></div>
+    <div class="bg-image" id="bg5"></div>
+    <div class="bg-image" id="bg6"></div>
+    <div class="bg-image" id="bg7"></div>
+    <div class="bg-image" id="bg8"></div>
+    <div class="bg-image" id="bg9"></div>
+    <div class="bg-image" id="bg10"></div>
+    <div class="bg-image" id="bg11"></div>
+    <div class="bg-image" id="bg12"></div>
+    <div class="bg-image" id="bg13"></div>
+    <div class="bg-image" id="bg14"></div>
+    <div class="bg-image" id="bg15"></div>
+    <div class="bg-image" id="bg16"></div>
+    <div class="bg-image" id="bg17"></div>
+</div>
+
+<header class="logo-header">
+    <img src="site-logo.png" alt="MANGA HUB EGY Logo" class="site-logo">
+</header>
+
+<header>
+    <div class="logo">مانجا هب مصر 2026</div>
+</header>
+
+<section class="hero">
+    <h1>اقرأ.. تسوق.. عِش!</h1>
+    <div class="hero-badge">أكبر دليل متاجر أنمي في مصر</div>
+</section>
+
+<section class="container">
+    <div class="stores-grid" id="storesGrid"></div>
+</section>
+
+<footer>
+    <h2>MANGA HUB EGY</h2>
+    <div class="social-links">
+        <a href="https://www.instagram.com/soso_bmw2011" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="mailto:mrhackerseldeeb3@gmail.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+    <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// ========== بيانات المتاجر ==========
+const stores = [
+    { file: "1.png", name: "Anime Dokan", desc: "كل أنمي بتحبه هنخليه منتج ليك 🔥", page: "1.html" },
+    { file: "2.png", name: "Anime Empire", desc: "أفضل متجر أنمي في مصر - بوسترات ومنتجات حصرية", page: "2.html" },
+    { file: "18.jpg", name: "ᴋᴜʀᴏᴍɪ ꜱᴛᴏʀᴇ", desc: "كوني مميزة - منتجات يدوية بعناية", page: "18.html" },
+    { file: "3.jpeg", name: "Anime Stop", desc: "وجهتك الأولى لهواة ومحبي الأنمي", page: "3.html" },
+    { file: "4.jpg", name: "Asia Store", desc: "منتجات أنمي وآسيوية", page: "4.html" },
+    { file: "5.jpg", name: "Attack Store", desc: "قوة الأنمي بين يديك", page: "5.html" },
+    { file: "6.jpg", name: "Fuji Store", desc: "منتجات مستوحاة من الثقافة اليابانية", page: "6.html" },
+    { file: "7.jpeg", name: "HeroZene", desc: "لكل بطل معداته", page: "7.html" },
+    { file: "8.jpg", name: "Home Anime", desc: "ديكورات منزلية بأنمي", page: "8.html" },
+    { file: "9.jpg", name: "House Japan", desc: "لمسة يابانية في بيتك", page: "9.html" },
+    { file: "17.jpg", name: "Kawaii Store", desc: "أجمل منتجات الكيوت", page: "17.html" },
+    { file: "10.jpg", name: "Katana Shop", desc: "أكواب وملصقات أنمي", page: "10.html" },
+    { file: "11.jpg", name: "Kawaii World", desc: "عالم الكيوت واللطافة", page: "11.html" },
+    { file: "12.jpeg", name: "Manga Plus", desc: "آخر إصدارات المانجا", page: "12.html" },
+    { file: "14.jpg", name: "One Piece Store", desc: "قطعة واحدة لكل فان", page: "14.html" },
+    { file: "13.jpg", name: "Sokan", desc: "سيوف وأسلحة الأنمي", page: "13.html" },
+    { file: "15.jpg", name: "Teniro", desc: "شخصياتك المفضلة هنا", page: "15.html" },
+    { file: "16.jpeg", name: "Yuko", desc: "موديلات حصرية مستوردة", page: "16.html" },
+    { file: "20.jpg", name: "ELBAZ ONLINE SHOP 🍉", desc: "أفضل متجر أنمي في مصر - بوسترات ومنتجات حصرية", page: "20.html" },
+    { file: "19.jpeg", name: "K&A Anime Store", desc: "𝙆𝙥𝙤𝙥 𝙖𝙣𝙙 𝙖𝙣𝙞𝙢𝙚 𝙨𝙩𝙤𝙧𝙚 (𝙖𝙣𝙞𝙢𝙚)", page: "19.html" }
+];
+
+// أيقونات المتاجر
+const icons = [
+    'fa-store', 'fa-crown', 'fa-heart', 'fa-stop', 'fa-globe', 
+    'fa-bolt', 'fa-mountain', 'fa-mask', 'fa-house', 'fa-house',
+    'fa-face-smile', 'fa-sword', 'fa-face-grin-hearts', 'fa-book',
+    'fa-ship', 'fa-shield', 'fa-star', 'fa-gem', 'fa-star'
+];
+
+// ========== عرض المتاجر ==========
+const grid = document.getElementById('storesGrid');
+if (grid) {
+    stores.forEach((store, index) => {
+        const card = document.createElement('a');
+        card.href = store.page;
+        card.className = 'store-card';
+        
+        const imgOnError = `this.onerror=null; this.parentElement.innerHTML='<div class=\"image-fallback\"><i class=\"fas ${icons[index % icons.length]}\"></i></div>';`;
+        
+        card.innerHTML = `
+            <div class="card-image">
+                <div class="card-badge">${index + 1}</div>
+                <img src="${store.file}" class="store-thumb" alt="${store.name}" onerror="${imgOnError}">
+            </div>
+            <div class="card-content">
+                <div class="store-icon">
+                    <i class="fas ${icons[index % icons.length]}"></i>
+                </div>
+                <div class="store-info">
+                    <div class="store-name">${store.name}</div>
+                    <div class="store-desc">${store.desc}</div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </div>
+        `;
+        
+        grid.appendChild(card);
+    });
+}
+
+// ========== كود الخلفيات المتحركة - تم الإصلاح ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // مصفوفة بكل عناصر الخلفيات من bg1 لباقي
+    const backgrounds = [
+        document.getElementById('bg1'),
+        document.getElementById('bg2'),
+        document.getElementById('bg3'),
+        document.getElementById('bg4'),
+        document.getElementById('bg5'),
+        document.getElementById('bg6'),
+        document.getElementById('bg7'),
+        document.getElementById('bg8'),
+        document.getElementById('bg9'),
+        document.getElementById('bg10'),
+        document.getElementById('bg11'),
+        document.getElementById('bg12'),
+        document.getElementById('bg13'),
+        document.getElementById('bg14'),
+        document.getElementById('bg15'),
+        document.getElementById('bg16'),
+        document.getElementById('bg17')
+    ];
+    
+    // تصفية العناصر الموجودة فقط (اللي مش null)
+    const validBackgrounds = backgrounds.filter(bg => bg !== null);
+    
+    console.log("عدد الخلفيات الموجودة:", validBackgrounds.length);
+    
+    // لو مفيش خلفيات، اخرج
+    if (validBackgrounds.length === 0) {
+        console.log("لا توجد خلفيات!");
+        return;
+    }
+    
+    // إخفاء كل الخلفيات أولاً
+    validBackgrounds.forEach(bg => {
+        bg.style.opacity = '0';
+    });
+    
+    // تشغيل أول خلفية
+    let currentIndex = 0;
+    validBackgrounds[currentIndex].style.opacity = '1';
+    
+    // كل 4 ثواني بدل الخلفية
+    setInterval(function() {
+        // إخفاء الخلفية الحالية
+        validBackgrounds[currentIndex].style.opacity = '0';
+        
+        // التالي في الترتيب
+        currentIndex = (currentIndex + 1) % validBackgrounds.length;
+        
+        // إظهار الخلفية الجديدة
+        validBackgrounds[currentIndex].style.opacity = '1';
+        
+        console.log("الخلفية رقم:", currentIndex + 1);
+    }, 4000); // 4 ثواني
+    
+    // تحميل كل الصور مسبقاً
+    const imageUrls = [
+        'nn.jpg', 'ma.jpg', 'am.jpg', 'yy.jpg', 'vva.jpg',
+        'ha.jpg', 'kk.jpg', 'll.jpg', 'mm.jpg', 'nn.jpg',
+        'oo.jpg', 'ri.jpg', 'sa.jpg', 'ss.jpg', 'cx.jpg',
+        'fa.jpg', 'xy.jpg'
+    ];
+    
+    imageUrls.forEach(url => {
+        const img = new Image();
+        img.src = url;
+        img.onload = () => console.log(`تم تحميل: ${url}`);
+        img.onerror = () => console.log(`فشل تحميل: ${url} - تأكد من وجود الملف`);
+    });
+});
+
+// كود إضافي للتأكد من ظهور الخلفيات
+window.addEventListener('load', function() {
+    console.log("الصفحة تحمّلت بالكامل");
+});
+</script>
+
+</body>
+</html>
